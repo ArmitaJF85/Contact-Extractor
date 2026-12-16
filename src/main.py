@@ -1,27 +1,37 @@
-from extractor import extract_emails, extract_phones
-from cleaner import remove_contacts
+
+from src.file_handler import read_file
+from src.extractor import extract_emails, extract_phones
+from src.cleaner import remove_contacts
+from src.report import display_report
+from src.excel_exporter import export_to_excel
 
 
 def main():
-    text = """
-    Contact us:
-    Email: info@example.com
-    Phone: 09123456789
+    file_path = input("Enter the path of your TXT file: ")
 
-    Founded in 2015.
-    Meeting time: 8:00.
-    """
+    text = read_file(file_path)
+
+    if text is None:
+        return
 
     emails = extract_emails(text)
     phones = extract_phones(text)
 
-    print("Emails:", emails)
-    print("Phones:", phones)
+    display_report(emails, phones)
 
-    cleaned_text = remove_contacts(text)
+    success = export_to_excel(emails, phones)
 
-    print("\nCleaned text:")
-    print(cleaned_text)
+    if success:
+        cleaned_text = remove_contacts(text)
+
+        try:
+            with open(file_path, "w", encoding="utf-8") as file:
+                file.write(cleaned_text)
+
+            print("Original file cleaned successfully!")
+
+        except OSError as error:
+            print(f"Error cleaning file: {error}")
 
 
 if __name__ == "__main__":
