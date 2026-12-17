@@ -1,27 +1,27 @@
-
 # Contact Extractor
 
-This project was developed as the final project of the AIM Academy Summer Program.
+This project was developed as the final project of the AIM Academy Summer B in collaboration with [Armita Jafari](https://github.com/ArmitaJF85) and [Maryam Khorsandi](https://github.com/MaryamKhorsandi).
 
 ## Project Overview
 
-Contact Extractor is a Python application that reads a TXT file and extracts valid email addresses and Iranian phone numbers using Regular Expressions (Regex).
+Contact Extractor is a Python command-line application that reads a UTF-8 `.txt` file, extracts email addresses and Iranian phone numbers using regular expressions, displays a readable report, and exports the results to Excel.
 
 ## Features
 
-- Read text files.
-- Extract valid email addresses.
-- Extract valid Iranian phone numbers.
-- Display extracted contacts and their total counts.
-- Export extracted contacts to an Excel file.
-- Remove extracted contacts from the original text file after successful export.
-- Handle errors using try-except.
+- Read a text file from a user-provided path.
+- Extract valid-looking email addresses and supported Iranian mobile/landline numbers.
+- Ignore short invalid phone strings, years, and time values.
+- Display counts and complete lists of extracted contacts.
+- Export contacts to `output/contacts.xlsx` with `Type` and `Value` columns.
+- Remove contacts from the source text only after the Excel export succeeds.
+- Preserve all non-contact text in the original file.
+- Handle common input, file, and export errors.
+- Run unit tests with Python's built-in `unittest` framework.
 
-## Technologies
+## Requirements
 
-- Python
-- Regular Expressions (re)
-- OpenPyXL
+- Python 3.9 or newer
+- `openpyxl`
 
 ## Project Structure
 
@@ -29,12 +29,16 @@ Contact Extractor is a Python application that reads a TXT file and extracts val
 Contact-Extractor/
 ├── src/
 │   ├── cleaner.py
+│   ├── excel_exporter.py
 │   ├── extractor.py
 │   ├── file_handler.py
 │   ├── main.py
-│   ├── report.py
-│   └── excel_exporter.py
+│   └── report.py
 ├── test/
+│   ├── test_cleaner.py
+│   ├── test_excel_exporter.py
+│   ├── test_extractor.py
+│   └── test_file_handler.py
 ├── output/
 ├── requirements.txt
 ├── .gitignore
@@ -43,43 +47,44 @@ Contact-Extractor/
 
 ## Installation
 
-Install the required library:
-
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## How to Run
+## Run the Application
 
-From the project root directory, run:
+Run from the project root:
 
 ```bash
 python -m src.main
 ```
 
-Enter the path of your TXT file when prompted.
+Enter the path to a UTF-8 `.txt` file. The report is printed in the terminal and the workbook is saved to `output/contacts.xlsx`. After a successful Excel export, the extracted contacts are removed from the original text file. **Keep a backup if you need to preserve the original file.**
 
-## How to Test
-
-Run the unit tests using:
+## Run Unit Tests
 
 ```bash
 python -m unittest discover -s test -v
 ```
 
-## Output
+## Example
 
-Extracted contacts are saved in:
+Input:
 
-`output/contacts.xlsx`
+```text
+General inquiries: info@example.com
+Phone: 021-12345678
+Mobile: 09123456789
+Founded in 2015. Office hours: 8:00 to 16:00.
+```
 
-The Excel file contains two columns: `Type` and `Value`.
+The report contains one email and two phone numbers. The year and times are not extracted. After a successful export, ordinary text and labels remain in the source file.
 
-After a successful Excel export, the extracted contacts are removed from the original TXT file while the remaining text is preserved.
+## Excel Output
+
+The workbook contains two columns (`Type`, `Value`) and one row for each extracted contact.
 
 ## Team Members
 
-- Armita Jafari
-- Maryam Khorsandi
-
-
+- Armita Jafari — add the real GitHub profile URL in the first sentence above.
+- Maryam Khorsandi — add the real GitHub profile URL in the first sentence above.

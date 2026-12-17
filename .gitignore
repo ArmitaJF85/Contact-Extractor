@@ -1,3 +1,7 @@
 __pycache__/
-*.pyc
-output/
+*.py[cod]
+output/*.xlsx
+!output/.gitkeep
+.venv/
+venv/
+.env

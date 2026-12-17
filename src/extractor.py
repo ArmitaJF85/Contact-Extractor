@@ -1,42 +1,35 @@
-
+"""Extract valid email addresses and Iranian phone numbers from text."""
 import re
 
-# Regular Expression for valid-looking email addresses
 EMAIL_PATTERN = (
-    r'(?<![\w.+-])'
-    r'[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*'
-    r'@'
-    r'(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+'
-    r'[A-Za-z]{2,}'
-    r'(?![\w.-])'
+    r"(?<![\w.+-])"
+    r"[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*"
+    r"@"
+    r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+"
+    r"[A-Za-z]{2,}"
+    r"(?![\w.-])"
 )
 
-# Regular Expression for Iranian phone numbers
+# Supported examples: 09123456789, +989123456789, 021-12345678, (021) 12345678.
 PHONE_PATTERN = (
-    r'(?<!\w)'
-    r'(?:'
-    r'\+989\d{9}'
-    r'|09\d{9}'
-    r'|\(0\d{2,3}\)\s?\d{7,8}'
-    r'|0\d{2,3}[- ]\d{7,8}'
-    r')'
-    r'(?!\w)'
+    r"(?<![\w+])"
+    r"(?:"
+    r"\+989\d{9}"
+    r"|09\d{9}"
+    r"|\(0\d{2,3}\)\s?\d{7,8}"
+    r"|0\d{2,3}[- ]\d{7,8}"
+    r")"
+    r"(?!\w)"
 )
-
 
 def extract_emails(text):
-    """
-    Find email addresses in the given text.
-    Returns a list of extracted emails.
-    """
-    emails = re.findall(EMAIL_PATTERN, text)
-    return emails
-
+    """Return all valid-looking email addresses in their original order."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return re.findall(EMAIL_PATTERN, text)
 
 def extract_phones(text):
-    """
-    Find valid phone number formats in the given text.
-    Returns a list of extracted phone numbers.
-    """
-    phones = re.findall(PHONE_PATTERN, text)
-    return phones
+    """Return all supported Iranian phone numbers in their original order."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return re.findall(PHONE_PATTERN, text)
